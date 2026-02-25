@@ -1,86 +1,94 @@
-﻿# Emotion Recognition from Speech 🗣️
+﻿# 🌍 Global Empathetic Voice Assistant
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
-![Library](https://img.shields.io/badge/TensorFlow-Deep%20Learning-orange)
-![Task](https://img.shields.io/badge/CodeAlpha-Task%202-green)
-![Status](https://img.shields.io/badge/Status-Completed-success)
+![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
+![Streamlit](https://img.shields.io/badge/Streamlit-Framework-FF4B4B.svg)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-FF6F00.svg)
+![Groq](https://img.shields.io/badge/Groq-Llama_3.3-f55036.svg)
 
-## 📌 Project Overview
-This project is **Task** of the CodeAlpha Machine Learning Internship. The objective is to build a Deep Learning model capable of recognizing human emotions from audio speech files.
+## 📌 Overview
+Traditional AI chatbots are highly capable, but they often lack a crucial human element: **Empathy**. They process *what* a user says, but fail to understand *how* the user is feeling. 
 
-The project goes beyond static analysis by including a **Live Voice Prediction** feature, allowing users to record their voice and get real-time emotion feedback.
+This project bridges that gap. The **Global Empathetic Voice Assistant** is a real-time, context-aware AI agent that listens to raw audio, detects the user's emotional state using a custom-trained Convolutional Neural Network (CNN), and generates a highly empathetic, spoken response in the user's native language. 
 
-## 📂 Dataset
-* **Source:** [Toronto Emotional Speech Set (TESS)](https://www.kaggle.com/datasets/ejlok1/toronto-emotional-speech-set-tess)
-* **Format:** `.wav` audio files.
-* **Emotions:** Anger, Disgust, Fear, Happiness, Neutral, Sadness, Surprise.
-* **Sample Rate:** 22,050 Hz.
+## ✨ Key Features
+* **Real-Time Emotion Recognition:** Analyzes raw audio waveforms (using Librosa & MFCCs) to classify the user's mood (Happy, Sad, Angry, Fear, Neutral, etc.).
+* **Empathetic AI Agent:** Utilizes Groq's Llama 3.3-70b via LangChain to dynamically adjust its conversational tone based on the detected emotion.
+* **Multilingual Voice Support:** Natively processes and speaks in English, Urdu, German, and Italian, making it a truly global application.
+* **Conversational Memory:** Maintains context across the conversation, remembering user details and past emotional states.
+* **Live Analytics Dashboard:** Visually tracks the user's "Emotional Journey" in real-time on a dynamic line chart.
+* **Responsive UI:** Features custom CSS, glowing recording animations, and dynamic visual reactions (e.g., on-screen balloons for happy emotions).
 
-## 🛠️ Technologies Used
-* **Python**: Core programming language.
-* **Librosa**: For audio analysis and feature extraction (MFCCs).
-* **TensorFlow / Keras**: For building and training the CNN model.
-* **SoundDevice & SciPy**: For real-time microphone recording.
-* **Matplotlib & Seaborn**: For visualizing accuracy and confusion matrices.
+## 🛠️ Tech Stack
+* **Frontend & Full-Stack:** Streamlit, Custom HTML/CSS
+* **Deep Learning (CNN):** TensorFlow / Keras
+* **Generative AI:** Groq API (Llama 3.3), LangChain
+* **Audio Processing:** Google Speech Recognition (STT), gTTS (Text-to-Speech), Librosa
 
-## ⚙️ Methodology
-1. **Feature Extraction:**
-   * Loaded audio files using `librosa`.
-   * Extracted **MFCCs (Mel-Frequency Cepstral Coefficients)** to represent the audio signal as a numerical feature matrix (fingerprint of the sound).
-2. **Preprocessing:**
-   * Normalized audio length to ensure consistent input shape.
-   * Encoded emotion labels using `LabelEncoder`.
-3. **Model Architecture:**
-   * **1D Convolutional Neural Network (CNN):**
-     * `Conv1D` layers to detect patterns in the MFCCs.
-     * `MaxPooling1D` layers to downsample and reduce complexity.
-     * `Dropout` layers to prevent overfitting.
-     * `Dense` output layer with `Softmax` activation for multi-class classification.
+## 📂 Modular Architecture
+The application is built with a production-ready, modular architecture to separate the frontend UI from the backend machine learning and AI logic:
 
-## 📊 Results
-
-### 1. Model Accuracy
-The model achieves high accuracy on the validation set, demonstrating the effectiveness of MFCCs for speech emotion recognition.
-
-![Accuracy Plot](accuracy_plot.png)
-
-### 2. Confusion Matrix
-The matrix below shows how well the model distinguishes between similar emotions (e.g., "Sad" vs. "Neutral").
-
-![Confusion Matrix](confusion_matrix.png)
-
-## 🚀 How to Run
-
-### Step 1: Install Dependencies
-```bash
-pip install librosa tensorflow numpy pandas matplotlib seaborn scikit-learn sounddevice scipy
+```text
+📁 CodeAlpha_Emotion_Recognition_from_Speech
+│
+├── 📁 model/                  # Contains the trained CNN (.keras)
+├── 📁 src/                    
+│   ├── 📁 backend/            # Core logical processing
+│   │   ├── ai_agent.py        # LangChain & Groq orchestration
+│   │   ├── audio_processor.py # Speech-to-Text & microphone handling
+│   │   ├── ml_engine.py       # CNN loading & emotion prediction
+│   │   └── tts_engine.py      # Text-to-Speech generation
+│   │
+│   └── 📁 frontend/           # UI and visual components
+│       └── ui_components.py   # Custom CSS and dynamic visual reactions
+│
+├── app.py                     # Main Streamlit runner
+├── requirements.txt           # Python dependencies
+└── .gitignore                 # Excludes raw datasets and local cache
 
 ```
 
-### Step 2: Train the Model
+## 🚀 How to Run Locally
 
-Run the main script to process the data, train the CNN, and save the model (`emotion_model.keras`).
+**1. Clone the repository**
 
 ```bash
-python main.py
+git clone [https://github.com/yourusername/Global-Empathetic-Voice-Assistant.git](https://github.com/yourusername/Global-Empathetic-Voice-Assistant.git)
+cd Global-Empathetic-Voice-Assistant
 
 ```
 
-### Step 3: Live Voice Test 🎤
-
-Once the model is trained, run this script to record your voice and predict your emotion in real-time!
+**2. Install dependencies**
 
 ```bash
-python test_voice.py
+pip install -r requirements.txt
 
 ```
 
-## 📬 Contact
+**3. Set up your API Key**
+You will need a free API key from Groq or Google Gemini.
+Set it as an environment variable or place it directly in `app.py` (for local testing only):
 
-* **Developer:** Abdullah Ahsan
-* **LinkedIn:** [abdullah-ahsan10](https://www.google.com/search?q=https://www.linkedin.com/in/abdullah-ahsan10)
-* **GitHub:** [Mr-Abdullah10](https://github.com/Mr-Abdullah10)
+```python
+os.environ["GROQ_API_KEY"] = "your_api_key_here"
 
-## 📜 License
+```
 
-This project is part of the **CodeAlpha Internship Program**.
+**4. Run the application**
+
+```bash
+streamlit run app.py
+
+```
+
+## 🧠 Challenges & Real-World Learnings
+
+Building this full-stack AI application required solving several complex engineering challenges:
+
+* **Browser Autoplay Restrictions:** Modern browsers block automated audio playback. I bypassed this by encoding the generated TTS audio into a `base64` string and injecting it via raw HTML.
+* **UI State Management:** Resolved the infamous Streamlit "infinite rerun loop" by dynamically hashing audio files and utilizing session-state widget keys to force the microphone to clear its cache after every turn.
+* **Model Inference Speed:** Migrated the LLM backend to Groq's Llama 3.3 to reduce inference latency, allowing for near-instant, real-time voice conversations.
+
+## 👨‍💻 Author
+
+**Abdullah Ahsan** Computer Science Graduate | AI & Machine Learning Enthusiast
+
