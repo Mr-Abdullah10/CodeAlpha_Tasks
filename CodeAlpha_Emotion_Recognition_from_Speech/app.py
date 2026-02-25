@@ -16,7 +16,7 @@ apply_custom_css()
 
 # ⚠️  PASTE YOUR GROQ API KEY HERE
 # Get it free at: https://console.groq.com → API Keys → Create API Key
-os.environ["GROQ_API_KEY"] = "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"
+os.environ["GROQ_API_KEY"] = "Enter your Grok Api Key"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TEMP_AUDIO_PATH = os.path.join(BASE_DIR, "temp_audio.wav")
